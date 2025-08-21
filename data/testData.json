@@ -1,0 +1,14 @@
+{
+    "usuarioValido": {
+        "firstName": "Juan",
+        "lastName": "Torres",
+        "email": "juan.torres@atenea.com",
+        "password": "123456"
+    },
+    "usuarioInvalido": {
+        "firstName": "Juan",
+        "lastName": "Torres",
+        "email": "juan.torres@atenea.com",
+        "password": "123456"
+    }
+}
