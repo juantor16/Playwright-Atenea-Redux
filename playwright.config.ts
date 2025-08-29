@@ -34,19 +34,45 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    // Frontend E2E Tests (navegador)
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      testMatch: '**/frontend/**/*.spec.ts',
+      use: { 
+        ...devices['Desktop Chrome'],
+        baseURL: 'https://academiaqa.com'
+      },
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      testMatch: '**/frontend/**/*.spec.ts',
+      use: { 
+        ...devices['Desktop Firefox'],
+        baseURL: 'https://academiaqa.com'
+      },
     },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      testMatch: '**/frontend/**/*.spec.ts',
+      use: { 
+        ...devices['Desktop Safari'],
+        baseURL: 'https://academiaqa.com'
+      },
+    },
+
+    // Backend API Tests (sin navegador)
+    {
+      name: 'api-tests',
+      testMatch: '**/backend/**/*.spec.ts',
+      use: {
+        baseURL: process.env.API_BASE_URL || 'https://jsonplaceholder.typicode.com',
+        extraHTTPHeaders: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        }
+      }
     },
 
     /* Test against mobile viewports. */

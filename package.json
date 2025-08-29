@@ -2,7 +2,16 @@
   "name": "playwright-atenea-redux",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:frontend": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:backend": "playwright test --project=api-tests",
+    "test:api": "playwright test --project=api-tests",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "test:debug": "playwright test --debug"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/juantor16/Playwright-Atenea-Redux.git"
