@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { Registro } from '../api/registro';
-import testData from '../data/testData.json';
-import { generarEmailAleatorio } from '../utils/generators';
+import { Registro } from '../../api/registro';
+import testData from '../../data/testData.json';
+import { generarEmailAleatorio } from '../../utils/generators';
 import dotenv from 'dotenv';
 dotenv.config();
 
