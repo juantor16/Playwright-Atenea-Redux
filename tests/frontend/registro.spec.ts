@@ -1,12 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { Registro } from '../api/registro';
-import testData from '../data/testData.json';
-import { generarEmailAleatorio } from '../utils/generators';
+import { Registro } from '../../api/registro';
+import testData from '../../data/testData.json';
+import { generarEmailAleatorio } from '../../utils/generators';
 import dotenv from 'dotenv';
 dotenv.config();
 
-test('TC_01 Regsitro exitoso de nuevo usuario', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
   await page.goto(process.env.URL_FRONTEND || 'http://localhost:3000');
+});
+
+test('TC_01 Regsitro exitoso de nuevo usuario', async ({ page }) => {
   await page.locator('input[name="firstName"]').fill(testData.usuarioValido.firstName)
   await page.locator('input[name="lastName"]').fill(testData.usuarioValido.lastName)
   await page.locator('input[name="email"]').fill(generarEmailAleatorio(testData.usuarioValido.email))
@@ -16,7 +19,6 @@ test('TC_01 Regsitro exitoso de nuevo usuario', async ({ page }) => {
 });
 
 test('TC_02 Verificar que no se puede registrar con un email duplicado', async ({ page }) => {
-  await page.goto(process.env.URL_FRONTEND || 'http://localhost:3000');
   await page.locator('input[name="firstName"]').fill(testData.usuarioValido.firstName)
   await page.locator('input[name="lastName"]').fill(testData.usuarioValido.lastName)
   await page.locator('input[name="email"]').fill(testData.usuarioValido.email)

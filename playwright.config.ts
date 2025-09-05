@@ -34,9 +34,23 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    // proyecto front end
     {
-      name: 'chromium',
+      name: 'ui-tests',
+      testMatch: '**/frontend/**/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
+    },
+    // proyecto back end
+    {
+      name: 'api-tests',
+      testMatch: '**/backend/**/*.spec.ts',
+      use: {
+        baseURL: process.env.DOMINIO || 'http://localhost:6007',
+        extraHTTPHeaders:{
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+      }
     },
 
     {
