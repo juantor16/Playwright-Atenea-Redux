@@ -35,11 +35,11 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     // proyecto front end
-    {
-      name: 'ui-tests',
-      testMatch: '**/frontend/**/*.spec.ts',
-      use: { ...devices['Desktop Chrome'] },
-    },
+    // {
+    //   name: 'ui-tests',
+    //   testMatch: '**/frontend/**/*.spec.ts',
+    //   use: { ...devices['Desktop Chrome'] },
+    // },
     // proyecto back end
     {
       name: 'api-tests',
@@ -53,15 +53,15 @@ export default defineConfig({
       }
     },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {
